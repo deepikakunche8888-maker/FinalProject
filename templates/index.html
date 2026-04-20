@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Disease Outbreak Prediction</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    background:#f4f7fb;
+    font-family:'Segoe UI', sans-serif;
+}
+
+.navbar{
+    background: linear-gradient(90deg,#0f2027,#203a43,#2c5364);
+}
+
+.hero{
+    background:
+        linear-gradient(rgba(8,25,43,0.72), rgba(8,25,43,0.72)),
+        url('https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    color:white;
+    padding:120px 0;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:48px;
+    font-weight:700;
+}
+
+.hero p{
+    font-size:20px;
+    opacity:0.95;
+    max-width:850px;
+    margin:0 auto;
+}
+
+.btn-custom{
+    padding:12px 30px;
+    font-size:18px;
+    border-radius:30px;
+}
+
+.section-title{
+    font-weight:700;
+    color:#16324f;
+}
+
+.card{
+    border:none;
+    border-radius:18px;
+    overflow:hidden;
+    transition:all 0.3s ease;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    height:100%;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 14px 28px rgba(0,0,0,0.16);
+}
+
+.card-img-top{
+    height:220px;
+    object-fit:cover;
+}
+
+.card-title{
+    color:#16324f;
+    font-weight:700;
+}
+
+.about-box{
+    background:white;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    padding:40px;
+}
+
+footer{
+    background:#0f2027;
+    color:white;
+    padding:20px;
+    text-align:center;
+    margin-top:50px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark shadow">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">Disease AI Predictor</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="/">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="/login">Login</a></li>
+                <li class="nav-item"><a class="nav-link" href="/register">Register</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <h1>AI-Driven Predictive Analytics for Disease Outbreaks</h1>
+        <p class="mt-3">
+            Using Machine Learning to detect, analyze, and predict disease spread for better
+            public health planning and faster preventive action.
+        </p>
+        <div class="mt-4">
+            <a href="/register" class="btn btn-success btn-lg btn-custom me-3">Register</a>
+            <a href="/login" class="btn btn-outline-light btn-lg btn-custom">Login</a>
+        </div>
+    </div>
+</section>
+
+<div class="container py-5">
+    <h2 class="text-center section-title mb-5">Project Features</h2>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="Healthcare Data Analysis">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Healthcare Data Analysis</h5>
+                    <p class="card-text">
+                        Analyze health-related datasets using preprocessing, visualization, and machine learning methods.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="AI Disease Prediction">
+                <div class="card-body text-center">
+                    <h5 class="card-title">AI Disease Prediction</h5>
+                    <p class="card-text">
+                        Predict possible disease outbreaks with trained AI models to support faster medical response.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&w=900&q=80" class="card-img-top" alt="Public Health Monitoring">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Public Health Monitoring</h5>
+                    <p class="card-text">
+                        Monitor disease patterns and outbreak trends to improve decision-making in public health systems.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="about-box text-center">
+        <h2 class="section-title">About the Project</h2>
+        <p class="mt-3 mb-0">
+            This system uses Artificial Intelligence and Machine Learning techniques to predict disease outbreaks
+            based on historical healthcare data. It helps medical organizations identify risks early, improve
+            preventive strategies, and support timely public health decisions.
+        </p>
+    </div>
+</div>
+
+<footer>
+    <p class="mb-0">AI Disease Outbreak Prediction System | Machine Learning Based Health Analytics</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

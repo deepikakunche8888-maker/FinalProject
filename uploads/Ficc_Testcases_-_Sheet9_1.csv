@@ -1,0 +1,10 @@
+#,Coverage,Folder Name,name,Precondition,Test Script (Step-by-Step) - Step,Test Script (Step-by-Step) - Expected Result,Type,Priority,Automated?,Automation type,Can be automated?,Component,Labels,Objective,Coverage (Pages),Status,Rural IOS,Urban IOS,HFC IOS,Rural Android,Urban Android,HFC Android
+1,CRS-15655,QA TC/HFC/Sarfaesi,Verify auto-population of 13(2) Affixation state (+65 days) for 'Served' status.,HFC SARFAESI Case is in '13(2) Notice' stage.,"1. Open the case and try to update lead to 13(2) notice sent 
+2. set 'Serving Status' as Served for all borrowers and delivery date also.","1. Next state '13(2) notice surved  next state 13(2) notice Affixation' must be auto-populated. 
+2. Affixation date must be Latest Delivery Date + 65 days.",Functional,P0,No,N/A,Yes,SARFAESI,HFC_Legal,Verify auto-population of 13(2) Affixation state (+65 days) for 'Served' status.,13(2) Notice Form,Draft,Yes,Yes,Yes,Yes,Yes,Yes
+2,CRS-15655,QA TC/HFC/Sarfaesi,Verify visibility logic where 'Served' state is hidden if any party is 'Unserved'.,HFC SARFAESI Case is in '13(2) Notice' stage.,"1. Open the case and try to update lead to 13(2) notice sent set status as Unserved. 
+2. Check for '13(2) Served' state visibility.",State '13(2) Served' must not be visible,Functional,P1,No,N/A,Yes,SARFAESI,HFC_Legal,Verify visibility logic where 'Served' state is hidden if any party is 'Unserved'.,13(2) Update Form,Draft,Yes,Yes,Yes,Yes,Yes,Yes
+3,CRS-15655,QA TC/HFC/Sarfaesi,Verify maturity date calculation (+65 days) from newspaper publication dates.,Case is in '13(2) notice sent' state.,"1. update lead to 13(2) Unserved state 
+2. Enter English NP Publication Date and Enter Vernacular NP Publication Date. 
+3. Save and check next state '13(2) Mature' form 13(2) Mature date.","1. System picks the latest (top) of the two publication dates. 
+2. '13(2) Mature' date is auto-populated as Latest Date + 65 days.",Functional,P0,No,N/A,Yes,SARFAESI,HFC_Legal,Verify maturity date calculation (+65 days) from newspaper publication dates.,13(2) Unserved Form,Draft,Yes,Yes,Yes,Yes,Yes,Yes

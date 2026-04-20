@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction History | Disease Outbreak Prediction</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body{
+            margin:0;
+            font-family:'Segoe UI', sans-serif;
+            background:#f4f7fb;
+        }
+
+        .navbar{
+            background:linear-gradient(90deg,#0f2027,#203a43,#2c5364);
+        }
+
+        .hero{
+            background:
+                linear-gradient(rgba(10,30,60,0.78), rgba(10,30,60,0.78)),
+                url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1600&q=80');
+            background-size:cover;
+            background-position:center;
+            color:white;
+            padding:60px 0;
+            text-align:center;
+        }
+
+        .hero h1{
+            font-size:40px;
+            font-weight:700;
+        }
+
+        .hero p{
+            font-size:17px;
+            opacity:0.95;
+        }
+
+        .main-section{
+            margin-top:-30px;
+            padding-bottom:40px;
+        }
+
+        .content-card{
+            background:#ffffff;
+            border:none;
+            border-radius:20px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.08);
+            padding:30px;
+        }
+
+        .section-title{
+            color:#16324f;
+            font-weight:700;
+            margin-bottom:18px;
+        }
+
+        .table{
+            border-radius:12px;
+            overflow:hidden;
+            margin-bottom:0;
+        }
+
+        .table thead th{
+            background:#1f3b64;
+            color:white;
+            text-align:center;
+            vertical-align:middle;
+        }
+
+        .table tbody td{
+            text-align:center;
+            vertical-align:middle;
+        }
+
+        .btn-custom{
+            border-radius:30px;
+            padding:10px 24px;
+            font-weight:600;
+        }
+
+        .empty-box{
+            background:#eef4ff;
+            border-left:5px solid #0d6efd;
+            border-radius:10px;
+            padding:18px 20px;
+            color:#16324f;
+            font-weight:600;
+        }
+
+        footer{
+            background:#0f2027;
+            color:white;
+            text-align:center;
+            padding:18px;
+            margin-top:30px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/dashboard">Disease AI Predictor</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/upload">Upload</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/preprocess">Preprocess</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/train">Train</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/predict">Predict</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/history">History</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-warning fw-bold" href="/logout">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Prediction History</h1>
+            <p class="mt-3">
+                View previous outbreak predictions made using your trained disease prediction model.
+            </p>
+        </div>
+    </section>
+
+    <div class="container main-section">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }} text-center mt-3">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="content-card mt-4">
+            <h2 class="section-title">Stored Prediction Records</h2>
+
+            {% if rows %}
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Country</th>
+                                <th>Temperature</th>
+                                <th>Humidity</th>
+                                <th>Prediction</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in rows %}
+                            <tr>
+                                <td>{{ row['id'] }}</td>
+                                <td>{{ row['country'] }}</td>
+                                <td>{{ row['temperature'] }}</td>
+                                <td>{{ row['humidity'] }}</td>
+                                <td>{{ row['prediction'] }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-box">
+                    No prediction history available yet.
+                </div>
+            {% endif %}
+
+            <div class="mt-4 d-flex gap-2 flex-wrap">
+                <a href="/dashboard" class="btn btn-secondary btn-custom">Back to Dashboard</a>
+                <a href="/predict" class="btn btn-primary btn-custom">Go to Prediction</a>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        Disease Outbreak Prediction System | Prediction History Module
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
